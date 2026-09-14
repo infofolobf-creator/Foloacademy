@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-navy: #050B1F;
+    --surface-slate: #0F1A33;
+    --accent-gold: #C9A961;
+    --accent-gold-hover: #D4B876;
+    --accent-sky: #38BDF8;
+    --text-primary: #F5F1E8;
+    --text-muted: #A8A29E;
+  }
+
+  body {
+    background-color: #050B1F;
+    color: #F5F1E8;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+.font-heading {
+  font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-sans-body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Subtle luxury gold glow and borders */
+.border-gold-subtle {
+  border-color: rgba(201, 169, 97, 0.15);
+}
+
+.border-gold-accent {
+  border-color: rgba(201, 169, 97, 0.4);
+}
+
+.bg-dark-slate {
+  background-color: #0F1A33;
+}
+
+.bg-deep-navy {
+  background-color: #050B1F;
+}
+
+.text-gold {
+  color: #C9A961;
+}
+
+.text-gold-hover:hover {
+  color: #D4B876;
+}
+
+.bg-gold-primary {
+  background-color: #C9A961;
+}
+
+.bg-gold-hover:hover {
+  background-color: #D4B876;
+}
+
+.text-offwhite {
+  color: #F5F1E8;
+}
+
+.text-coolgray {
+  color: #A8A29E;
+}
