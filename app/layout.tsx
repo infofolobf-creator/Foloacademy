@@ -1,6 +1,7 @@
 import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import WhatsAppFloatingButton from '../components/WhatsAppFloatingButton';
 
 export const metadata = {
   title: "FOLO Academy | L'Excellence en Leadership, Management & Digital",
@@ -26,7 +27,7 @@ export default function RootLayout({
   onNavigate,
 }: RootLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#050B1F] text-[#F5F1E8] selection:bg-[#C9A961]/30 selection:text-[#F5F1E8]">
+    <div className="min-h-screen flex flex-col bg-[#050B1F] text-[#F5F1E8] selection:bg-[#C9A961]/30 selection:text-[#F5F1E8] relative overflow-x-hidden">
       {/* Header with navigation */}
       <Header currentPath={currentPath} onNavigate={onNavigate} />
 
@@ -37,6 +38,10 @@ export default function RootLayout({
 
       {/* Footer */}
       <Footer onNavigate={onNavigate} />
+
+      {/* Persistent floating WhatsApp button for mobile & desktop with page context */}
+      <WhatsAppFloatingButton currentPath={currentPath} />
     </div>
   );
 }
+

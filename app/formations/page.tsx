@@ -1,10 +1,11 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { getPublishedFormations, FormationFormat } from '../../data/formations';
 import FormationCard from '../../components/FormationCard';
 import Badge from '../../components/Badge';
 import Button from '../../components/Button';
 import { MessageCircle, Search, Sparkles, Filter, Info } from 'lucide-react';
 import { createGeneralWhatsAppLink, WHATSAPP_PHONE_DISPLAY } from '../../lib/whatsapp';
+import { updatePageSEO } from '../../lib/seo';
 
 export interface FormationsPageProps {
   onNavigate?: (path: string) => void;
@@ -17,6 +18,15 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
   const [activeTab, setActiveTab] = useState<TabFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  useEffect(() => {
+    updatePageSEO({
+      title: 'Catalogue des Formations Certifiantes | FOLO Academy',
+      description:
+        'Explorez les programmes certifiants de FOLO Academy en Leadership, Management opérationnel, IA générative et Négociation B2B à Ouagadougou.',
+      canonicalPath: '/formations',
+    });
+  }, []);
 
   const categories = useMemo(() => {
     const cats = new Set(allPublished.map((f) => f.category));
@@ -46,7 +56,7 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
   }, [allPublished, activeTab, selectedCategory, searchQuery]);
 
   const generalWhatsApp = createGeneralWhatsAppLink(
-    "Bonjour FOLO Academy, je consulte votre catalogue de formations et souhaite être conseillé pour choisir le bon programme."
+    'Bonjour Fabrice, je consulte le catalogue de formations FOLO Academy et souhaite être conseillé pour choisir le programme adapté à mon profil.'
   );
 
   return (
@@ -188,7 +198,7 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
               size="md"
               href={
                 activeTab === 'distanciel'
-                  ? createGeneralWhatsAppLink("Bonjour FOLO Academy, je souhaite être tenu informé de l'ouverture de vos formations distanciel (en ligne).")
+                  ? createGeneralWhatsAppLink("Bonjour Fabrice, je souhaite être tenu informé de l'ouverture des formations en ligne (distanciel).")
                   : undefined
               }
               onClick={
@@ -223,7 +233,7 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
           id="btn-intra-enterprise-whatsapp"
           variant="whatsapp"
           size="md"
-          href={createGeneralWhatsAppLink("Bonjour FOLO Academy, notre entreprise souhaite organiser une formation sur-mesure pour ses collaborateurs.")}
+          href={createGeneralWhatsAppLink("Bonjour Fabrice, notre entreprise souhaite organiser une formation sur-mesure pour ses équipes.")}
           iconLeft={<MessageCircle className="w-4 h-4" />}
           className="shrink-0"
         >

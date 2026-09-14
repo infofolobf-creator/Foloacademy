@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   ArrowRight,
   MessageCircle,
@@ -17,6 +17,7 @@ import FormationCard from '../components/FormationCard';
 import Button from '../components/Button';
 import Badge from '../components/Badge';
 import { createGeneralWhatsAppLink, WHATSAPP_PHONE_DISPLAY } from '../lib/whatsapp';
+import { updatePageSEO } from '../lib/seo';
 
 export interface PageProps {
   onNavigate?: (path: string) => void;
@@ -25,8 +26,17 @@ export interface PageProps {
 export default function HomePage({ onNavigate }: PageProps) {
   const featuredFormations = getFeaturedFormations();
   const generalWhatsAppUrl = createGeneralWhatsAppLink(
-    "Bonjour FOLO Academy, j'ai découvert votre plateforme et je souhaite échanger sur une inscription pour la prochaine session."
+    "Bonjour Fabrice, j'ai découvert la plateforme FOLO Academy et je souhaite échanger sur une inscription pour la prochaine session."
   );
+
+  useEffect(() => {
+    updatePageSEO({
+      title: "FOLO Academy | L'Excellence en Leadership, Management & Digital",
+      description:
+        "Formations exécutives et certifiantes de haut niveau à Ouagadougou. Leadership stratégique, Management, IA et Éloquence professionnelle.",
+      canonicalPath: '/',
+    });
+  }, []);
 
   const handleNavigate = (path: string, e?: React.MouseEvent) => {
     if (e) e.preventDefault();

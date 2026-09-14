@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Clock,
   MapPin,
@@ -13,12 +13,18 @@ import {
   BookOpen,
   HelpCircle,
   ShieldCheck,
-  Check
+  Check,
+  Bell
 } from 'lucide-react';
-import { getFormationBySlug, getPublishedFormations, Formation } from '../../../data/formations';
+import { getFormationBySlug, Formation } from '../../../data/formations';
 import Badge from '../../../components/Badge';
 import Button from '../../../components/Button';
-import { createWhatsAppLink, WHATSAPP_PHONE_DISPLAY } from '../../../lib/whatsapp';
+import {
+  createWhatsAppLink,
+  createWaitlistWhatsAppLink,
+  WHATSAPP_PHONE_DISPLAY,
+} from '../../../lib/whatsapp';
+import { updatePageSEO } from '../../../lib/seo';
 
 export interface FormationDetailPageProps {
   slug?: string;
@@ -29,10 +35,28 @@ export default function FormationDetailPage({
   slug,
   onNavigate,
 }: FormationDetailPageProps) {
-  // Retrieve the requested formation
+  // Retrieve the requested formation (supports exact slug and prefix/alias)
   const formation: Formation | undefined = slug
     ? getFormationBySlug(slug)
     : undefined;
+
+  // SEO update on formation change
+  useEffect(() => {
+    if (formation) {
+      updatePageSEO({
+        title: `${formation.title} | FOLO Academy`,
+        description: formation.summary || formation.tagline,
+        canonicalPath: `/formations/${formation.slug}`,
+        courseData: formation,
+      });
+    } else {
+      updatePageSEO({
+        title: 'Formation Introuvable | FOLO Academy',
+        description: 'La formation demandée est introuvable ou archivée.',
+        canonicalPath: '/formations',
+      });
+    }
+  }, [formation]);
 
   const handleBack = (e: React.MouseEvent) => {
     if (onNavigate) {
@@ -41,8 +65,8 @@ export default function FormationDetailPage({
     }
   };
 
-  // If slug is invalid or course is unpublished
-  if (!formation || !formation.isPublished) {
+  // If slug is completely invalid
+  if (!formation) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-24 text-center space-y-6">
         <div className="w-16 h-16 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center mx-auto">
@@ -69,10 +93,14 @@ export default function FormationDetailPage({
     );
   }
 
-  const enrollmentWhatsAppUrl = createWhatsAppLink(
-    formation.title,
-    formation.format === 'presentiel' ? 'présentiel à Ouagadougou' : 'en ligne'
-  );
+  // Differentiate operational in-person vs distanciel in preparation
+  const isDistancielNonDisponible =
+    formation.format === 'distanciel' || !formation.isPublished;
+
+  // Primary action WhatsApp URL
+  const primaryWhatsAppUrl = isDistancielNonDisponible
+    ? createWaitlistWhatsAppLink(formation.title)
+    : createWhatsAppLink(formation.title);
 
   return (
     <div className="pb-20">
@@ -98,6 +126,11 @@ export default function FormationDetailPage({
               <Clock className="w-3.5 h-3.5 text-[#C9A961]" />
               {formation.duration} ({formation.hours}h)
             </span>
+            {isDistancielNonDisponible && (
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#38BDF8]/10 text-[#38BDF8] border border-[#38BDF8]/30">
+                Parcours en préparation
+              </span>
+            )}
           </div>
 
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#F5F1E8] tracking-tight max-w-4xl leading-tight">
@@ -112,7 +145,7 @@ export default function FormationDetailPage({
           <div className="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[#F5F1E8]/80 pt-2 border-t border-white/5">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#C9A961]" />
-              {formation.location || 'Ouagadougou, Burkina Faso'}
+              {formation.location || (isDistancielNonDisponible ? 'Plateforme en ligne' : 'Ouagadougou, Burkina Faso')}
             </span>
             <span className="flex items-center gap-1.5">
               <Award className="w-4 h-4 text-[#C9A961]" />
@@ -120,7 +153,7 @@ export default function FormationDetailPage({
             </span>
             <span className="flex items-center gap-1.5">
               <Users className="w-4 h-4 text-[#C9A961]" />
-              Promotion limitée à 16 participants
+              {isDistancielNonDisponible ? 'Accès individuel asynchrone' : 'Promotion limitée à 16 participants'}
             </span>
           </div>
         </div>
@@ -131,6 +164,19 @@ export default function FormationDetailPage({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-start">
           {/* LEFT 2 COLS: Curriculum, Audience, Problem Solved */}
           <div className="lg:col-span-2 space-y-12">
+            {/* Notice for non-available digital course */}
+            {isDistancielNonDisponible && (
+              <div className="bg-[#0A1A2F] border border-[#38BDF8]/30 rounded-xl p-5 sm:p-6 text-sm text-[#F5F1E8] space-y-2">
+                <div className="flex items-center gap-2 font-semibold text-[#38BDF8]">
+                  <Bell className="w-4 h-4" />
+                  <span>Statut : Formation en ligne en cours de finalisation</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#A8A29E] leading-relaxed">
+                  Ce cursus distanciel n’est pas encore ouvert aux ventes directes ni accessible immédiatement. Inscrivez-vous sur la liste d’attente WhatsApp auprès de Fabrice pour être informé en priorité dès le lancement officiel.
+                </p>
+              </div>
+            )}
+
             {/* 1. Problem Solved (Executive Callout) */}
             <div className="bg-[#0F1A33] border-l-4 border-[#C9A961] p-6 sm:p-7 rounded-r-xl space-y-2.5 shadow-md">
               <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#C9A961] font-bold">
@@ -256,13 +302,15 @@ export default function FormationDetailPage({
               {/* Pricing Header */}
               <div className="border-b border-white/10 pb-5">
                 <span className="text-xs uppercase font-semibold text-[#A8A29E] tracking-wider block mb-1">
-                  Frais d'inscription certifiée
+                  {isDistancielNonDisponible ? 'Tarif indicatif prévu au lancement' : 'Frais d’inscription certifiée'}
                 </span>
                 <div className="font-heading text-3xl sm:text-4xl font-bold text-[#F5F1E8] tracking-tight">
                   {formation.priceFormatted}
                 </div>
                 <span className="text-xs text-[#C9A961] block mt-1">
-                  Inclut support pédagogique, pause-café & attestation
+                  {isDistancielNonDisponible
+                    ? 'Accès e-learning complet & attestation numérique'
+                    : 'Inclut support pédagogique, pause-café & attestation'}
                 </span>
               </div>
 
@@ -278,33 +326,58 @@ export default function FormationDetailPage({
                 </div>
                 <div className="flex items-center justify-between py-1.5 border-b border-white/5">
                   <span className="text-[#A8A29E]">Lieu</span>
-                  <span className="font-medium text-right">Ouagadougou, BF</span>
+                  <span className="font-medium text-right">
+                    {isDistancielNonDisponible ? '100% En Ligne' : 'Ouagadougou, BF'}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between py-1.5">
                   <span className="text-[#A8A29E]">Disponibilité</span>
-                  <span className="text-[#25D366] font-medium flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse" />
-                    Prochaine session ouverte
-                  </span>
+                  {isDistancielNonDisponible ? (
+                    <span className="text-[#38BDF8] font-medium flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
+                      En préparation (Non disponible)
+                    </span>
+                  ) : (
+                    <span className="text-[#25D366] font-medium flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+                      Prochaine session ouverte
+                    </span>
+                  )}
                 </div>
               </div>
 
-              {/* DIRECT WHATSAPP ACTION BUTTON */}
+              {/* PRIMARY ACTION BUTTON */}
               <div className="space-y-3 pt-2">
-                <Button
-                  id="btn-direct-enroll-whatsapp"
-                  variant="whatsapp"
-                  fullWidth
-                  size="lg"
-                  href={enrollmentWhatsAppUrl}
-                  iconLeft={<MessageCircle className="w-5 h-5" />}
-                  className="text-center font-bold text-sm sm:text-base py-4"
-                >
-                  S'inscrire via WhatsApp
-                </Button>
+                {isDistancielNonDisponible ? (
+                  <Button
+                    id="btn-waitlist-whatsapp"
+                    variant="whatsapp"
+                    fullWidth
+                    size="lg"
+                    href={primaryWhatsAppUrl}
+                    iconLeft={<Bell className="w-5 h-5" />}
+                    className="text-center font-bold text-sm sm:text-base py-4"
+                  >
+                    Rejoindre la liste d’attente WhatsApp
+                  </Button>
+                ) : (
+                  <Button
+                    id="btn-direct-enroll-whatsapp"
+                    variant="whatsapp"
+                    fullWidth
+                    size="lg"
+                    href={primaryWhatsAppUrl}
+                    iconLeft={<MessageCircle className="w-5 h-5" />}
+                    className="text-center font-bold text-sm sm:text-base py-4"
+                  >
+                    S'inscrire via WhatsApp
+                  </Button>
+                )}
 
                 <p className="text-center text-[11px] text-[#A8A29E] leading-normal">
-                  Redirection immédiate vers notre responsable des admissions ({WHATSAPP_PHONE_DISPLAY}).
+                  {isDistancielNonDisponible
+                    ? `Contact direct avec Fabrice (${WHATSAPP_PHONE_DISPLAY}) pour être alerté en avant-première.`
+                    : `Redirection immédiate vers Fabrice (${WHATSAPP_PHONE_DISPLAY}) pour confirmation.`}
                 </p>
               </div>
 
@@ -316,7 +389,7 @@ export default function FormationDetailPage({
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C9A961] shrink-0" />
-                  <span>Paiement échelonné possible sous condition</span>
+                  <span>Attestation officielle délivrée en fin de parcours</span>
                 </div>
               </div>
             </div>
@@ -327,15 +400,15 @@ export default function FormationDetailPage({
                 Une question spécifique sur cette formation ?
               </span>
               <p className="text-xs text-[#A8A29E]">
-                Notre équipe pédagogique est joignable pour analyser votre besoin et adapter le cursus.
+                Fabrice et notre équipe pédagogique sont joignables directement pour vous renseigner.
               </p>
               <a
-                href={enrollmentWhatsAppUrl}
+                href={primaryWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block text-xs text-[#C9A961] hover:underline font-medium pt-1"
               >
-                Parler à un conseiller maintenant →
+                Échanger avec Fabrice sur WhatsApp →
               </a>
             </div>
           </div>
@@ -344,3 +417,4 @@ export default function FormationDetailPage({
     </div>
   );
 }
+

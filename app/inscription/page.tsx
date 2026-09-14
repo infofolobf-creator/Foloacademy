@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MessageCircle,
   FileCheck2,
@@ -15,7 +15,12 @@ import {
 import Button from '../../components/Button';
 import Badge from '../../components/Badge';
 import { getPublishedFormations } from '../../data/formations';
-import { createWhatsAppLink, createGeneralWhatsAppLink, WHATSAPP_PHONE_DISPLAY } from '../../lib/whatsapp';
+import {
+  createEnrollmentWhatsAppLink,
+  createGeneralWhatsAppLink,
+  WHATSAPP_PHONE_DISPLAY,
+} from '../../lib/whatsapp';
+import { updatePageSEO } from '../../lib/seo';
 
 export interface InscriptionPageProps {
   onNavigate?: (path: string) => void;
@@ -26,6 +31,15 @@ export default function InscriptionPage({ onNavigate }: InscriptionPageProps) {
   const [selectedFormationSlug, setSelectedFormationSlug] = useState<string>(
     publishedFormations[0]?.slug || ''
   );
+
+  useEffect(() => {
+    updatePageSEO({
+      title: "Modalités d'Inscription & Processus d'Admission | FOLO Academy",
+      description:
+        "Guide pas à pas pour s'inscrire aux formations certifiantes de FOLO Academy. Validation rapide, convention d'entreprise et contact direct avec Fabrice (+226 04 58 11 98).",
+      canonicalPath: '/inscription',
+    });
+  }, []);
 
   const selectedFormation = publishedFormations.find(
     (f) => f.slug === selectedFormationSlug
@@ -39,15 +53,17 @@ export default function InscriptionPage({ onNavigate }: InscriptionPageProps) {
   };
 
   const currentWhatsAppLink = selectedFormation
-    ? createWhatsAppLink(selectedFormation.title, selectedFormation.format)
-    : createGeneralWhatsAppLink();
+    ? createEnrollmentWhatsAppLink(selectedFormation.title)
+    : createGeneralWhatsAppLink(
+        "Bonjour Fabrice, je souhaite avoir des informations sur les modalités d'inscription à FOLO Academy."
+      );
 
   const steps = [
     {
       step: '01',
       title: 'Sélection & Contact Direct WhatsApp',
       icon: MessageCircle,
-      desc: 'Choisissez votre formation ou exposez votre besoin à notre conseiller. Un message pré-formaté est automatiquement transmis à notre équipe d’admission (+226 04 58 11 98).'
+      desc: 'Choisissez votre formation ou exposez votre besoin à notre conseiller. Un message pré-formaté est directement transmis à Fabrice (+226 04 58 11 98).',
     },
     {
       step: '02',

@@ -1,16 +1,33 @@
 /**
  * FOLO Academy - WhatsApp Integration Module
- * Conversion Directe WhatsApp: +226 04 58 11 98
+ * Canal commercial officiel : +226 04 58 11 98 (Fabrice)
  */
 
 export const WHATSAPP_PHONE_DISPLAY = '+226 04 58 11 98';
 export const WHATSAPP_PHONE_RAW = '22604581198';
 
 /**
- * Builds a direct WhatsApp enrollment link with pre-filled context
+ * Builds a direct WhatsApp inquiry link contextualized with the course title
+ * Format: "Bonjour Fabrice, je souhaite avoir des informations sur la formation [NOM DE LA FORMATION]."
  */
-export function createWhatsAppLink(title: string, format: string = 'présentiel'): string {
-  const message = `Bonjour FOLO Academy, je souhaite m'inscrire à la formation "${title}" (${format}). Pourriez-vous me transmettre les modalités d'admission et le calendrier des sessions ?`;
+export function createWhatsAppLink(title: string, format?: string): string {
+  const message = `Bonjour Fabrice, je souhaite avoir des informations sur la formation ${title}.`;
+  return `https://wa.me/${WHATSAPP_PHONE_RAW}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Builds an enrollment WhatsApp link for a specific course
+ */
+export function createEnrollmentWhatsAppLink(title: string): string {
+  const message = `Bonjour Fabrice, je souhaite m'inscrire à la formation ${title}.`;
+  return `https://wa.me/${WHATSAPP_PHONE_RAW}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Builds a waitlist WhatsApp link for digital/distance courses in preparation
+ */
+export function createWaitlistWhatsAppLink(title: string): string {
+  const message = `Bonjour Fabrice, je souhaite être informé du lancement de la formation en ligne "${title}".`;
   return `https://wa.me/${WHATSAPP_PHONE_RAW}?text=${encodeURIComponent(message)}`;
 }
 
@@ -20,6 +37,7 @@ export function createWhatsAppLink(title: string, format: string = 'présentiel'
 export function createGeneralWhatsAppLink(customMessage?: string): string {
   const message =
     customMessage ||
-    `Bonjour FOLO Academy, je souhaite obtenir des informations sur vos programmes de formation pour cadres et dirigeants.`;
+    `Bonjour Fabrice, je souhaite avoir des informations sur les formations de FOLO Academy.`;
   return `https://wa.me/${WHATSAPP_PHONE_RAW}?text=${encodeURIComponent(message)}`;
 }
+

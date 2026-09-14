@@ -564,5 +564,18 @@ export function getFeaturedFormations(): Formation[] {
 }
 
 export function getFormationBySlug(slug: string): Formation | undefined {
-  return ENRICHED_FORMATIONS.find((item) => item.slug === slug);
+  if (!slug) return undefined;
+  const clean = slug.trim().toLowerCase();
+  // 1. Exact match
+  const exact = ENRICHED_FORMATIONS.find((item) => item.slug.toLowerCase() === clean);
+  if (exact) return exact;
+
+  // 2. Prefix match (e.g. "leadership-strategique" matches "leadership-strategique-haute-performance")
+  const prefixMatch = ENRICHED_FORMATIONS.find(
+    (item) => item.slug.toLowerCase().startsWith(clean) || clean.startsWith(item.slug.toLowerCase())
+  );
+  if (prefixMatch) return prefixMatch;
+
+  // 3. Keyword/partial match if reasonable
+  return ENRICHED_FORMATIONS.find((item) => item.slug.toLowerCase().includes(clean));
 }
