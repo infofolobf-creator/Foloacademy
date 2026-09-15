@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </p>
             <div className="flex items-center gap-2 text-xs text-[#C9A961]">
               <ShieldCheck className="w-4 h-4" />
-              <span>Programmes certifiants pour cadres & dirigeants</span>
+              <span>Attestation de réussite FOLO Academy & cadrage préalable des besoins</span>
             </div>
           </div>
 
@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h4>
             <div className="flex items-start gap-3 text-sm">
               <MapPin className="w-4 h-4 text-[#C9A961] shrink-0 mt-1" />
-              <span>Ouagadougou, Burkina Faso</span>
+              <span>Bobo-Dioulasso, Burkina Faso</span>
             </div>
             <div className="flex items-center gap-3 text-sm">
               <Phone className="w-4 h-4 text-[#C9A961] shrink-0" />

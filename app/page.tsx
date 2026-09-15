@@ -16,6 +16,7 @@ import { getFeaturedFormations } from '../data/formations';
 import FormationCard from '../components/FormationCard';
 import Button from '../components/Button';
 import Badge from '../components/Badge';
+import OrientationQuiz from '../components/OrientationQuiz';
 import { createGeneralWhatsAppLink, WHATSAPP_PHONE_DISPLAY } from '../lib/whatsapp';
 import { updatePageSEO } from '../lib/seo';
 
@@ -33,7 +34,7 @@ export default function HomePage({ onNavigate }: PageProps) {
     updatePageSEO({
       title: "FOLO Academy | L'Excellence en Leadership, Management & Digital",
       description:
-        "Formations exécutives et certifiantes de haut niveau à Ouagadougou. Leadership stratégique, Management, IA et Éloquence professionnelle.",
+        "Formations exécutives de haut niveau à Bobo-Dioulasso. Leadership stratégique, Management, IA et Éloquence avec attestation de réussite FOLO Academy.",
       canonicalPath: '/',
     });
   }, []);
@@ -48,7 +49,7 @@ export default function HomePage({ onNavigate }: PageProps) {
   const metrics = [
     { value: '98%', label: 'Taux de satisfaction', detail: 'Évalué par nos participants' },
     { value: '+500', label: 'Cadres & Dirigeants', detail: 'Formés en Afrique de l’Ouest' },
-    { value: '8', label: 'Programmes Certifiants', detail: 'En présentiel à Ouagadougou' },
+    { value: '8', label: 'Programmes de Formation', detail: 'En présentiel à Bobo-Dioulasso' },
     { value: '100%', label: 'Applicabilité Immédiate', detail: 'Cas réels & outils clés en main' }
   ];
 
@@ -85,7 +86,7 @@ export default function HomePage({ onNavigate }: PageProps) {
               icon={true}
             />
             <span className="hidden sm:inline-block text-xs text-[#A8A29E] tracking-wider uppercase">
-              • Ouagadougou, Burkina Faso
+              • Bobo-Dioulasso, Burkina Faso
             </span>
           </div>
 
@@ -94,7 +95,7 @@ export default function HomePage({ onNavigate }: PageProps) {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-[#A8A29E] max-w-2xl mx-auto leading-relaxed">
-            FOLO Academy prépare les dirigeants africains aux défis de demain grâce à des formations immersives certifiantes axées sur la performance managériale et l'IA.
+            FOLO Academy prépare les cadres et dirigeants aux défis de demain grâce à des formations immersives sanctionnées par une attestation de réussite et précédées d'un questionnaire de validation du besoin.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -126,15 +127,15 @@ export default function HomePage({ onNavigate }: PageProps) {
           <div className="pt-6 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-[#A8A29E]">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C9A961]" />
-              Sessions en présentiel à Ouagadougou
+              Sessions en présentiel à Bobo-Dioulasso
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C9A961]" />
-              Attestation officielle remise en fin de cursus
+              Attestation de réussite délivrée par FOLO Academy
             </span>
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#C9A961]" />
-              Formateurs praticiens certifiés
+              Questionnaire de cadrage du besoin en amont
             </span>
           </div>
         </div>
@@ -201,7 +202,12 @@ export default function HomePage({ onNavigate }: PageProps) {
         </div>
       </section>
 
-      {/* 4. INSTITUTIONAL VALUE PROPOSITION (Soft Skills, Leadership, IA & Digital) */}
+      {/* 4. DIAGNOSTIC D’ORIENTATION */}
+      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <OrientationQuiz onNavigate={onNavigate} />
+      </section>
+
+      {/* 5. INSTITUTIONAL VALUE PROPOSITION (Soft Skills, Leadership, IA & Digital) */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="border border-[#C9A961]/15 bg-[#0A1224] rounded-2xl p-8 sm:p-12 lg:p-16">
           <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
@@ -254,15 +260,15 @@ export default function HomePage({ onNavigate }: PageProps) {
             </div>
             <div className="space-y-1">
               <span className="text-xs uppercase tracking-wider text-[#C9A961] font-semibold">
-                Réseau d'Influence
+                Cadrage & Quiz Préalable
               </span>
-              <p className="text-sm text-[#F5F1E8]">Accès privilégié au club d'alumni et aux tables rondes exécutives.</p>
+              <p className="text-sm text-[#F5F1E8]">Questionnaire de validation du besoin en amont pour adapter le programme à vos défis réels.</p>
             </div>
             <div className="space-y-1">
               <span className="text-xs uppercase tracking-wider text-[#C9A961] font-semibold">
-                Attestation Reconnue
+                Attestation de Réussite
               </span>
-              <p className="text-sm text-[#F5F1E8]">Délivrée après évaluation de votre plan d'action opérationnel.</p>
+              <p className="text-sm text-[#F5F1E8]">Délivrée par FOLO Academy à l'issue de chaque formation après évaluation pratique.</p>
             </div>
           </div>
         </div>

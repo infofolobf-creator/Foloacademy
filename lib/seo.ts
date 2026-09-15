@@ -12,7 +12,7 @@ export interface SEOConfig {
   courseData?: Formation;
 }
 
-const BASE_URL = 'https://foloacademy.com';
+const BASE_URL = 'https://foloacademy.vercel.app';
 
 export function updatePageSEO(config: SEOConfig) {
   if (typeof document === 'undefined') return;
@@ -79,7 +79,7 @@ export function updatePageSEO(config: SEOConfig) {
         url: BASE_URL,
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Ouagadougou',
+          addressLocality: 'Bobo-Dioulasso',
           addressCountry: 'BF',
         },
       },
@@ -108,7 +108,7 @@ export function updatePageSEO(config: SEOConfig) {
         "Académie d'élite en Leadership, Management et Transformation Digitale au Burkina Faso.",
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Ouagadougou',
+        addressLocality: 'Bobo-Dioulasso',
         addressCountry: 'BF',
       },
       telephone: '+22604581198',

@@ -21,9 +21,9 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
 
   useEffect(() => {
     updatePageSEO({
-      title: 'Catalogue des Formations Certifiantes | FOLO Academy',
+      title: 'Catalogue des Formations Professionnelles | FOLO Academy',
       description:
-        'Explorez les programmes certifiants de FOLO Academy en Leadership, Management opérationnel, IA générative et Négociation B2B à Ouagadougou.',
+        'Explorez les programmes de formation de FOLO Academy en Leadership, Management opérationnel, IA générative et Négociation B2B à Bobo-Dioulasso.',
       canonicalPath: '/formations',
     });
   }, []);
@@ -65,10 +65,10 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
       <div className="space-y-4 max-w-3xl">
         <Badge variant="gold" label="Catalogue Officiel des Programmes" icon={true} />
         <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#F5F1E8] tracking-tight">
-          Nos Formations Certifiantes
+          Nos Formations Professionnelles
         </h1>
         <p className="text-base sm:text-lg text-[#A8A29E] leading-relaxed">
-          Découvrez nos programmes intensifs conçus pour répondre aux plus hautes exigences des entreprises et institutions ouest-africaines.
+          Découvrez nos programmes intensifs sanctionnés par une attestation de réussite FOLO Academy, avec un questionnaire de validation du besoin en amont de chaque parcours.
         </p>
       </div>
 
@@ -119,7 +119,7 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
 
           <div className="text-xs text-[#A8A29E] flex items-center gap-1.5 self-start sm:self-center">
             <Info className="w-3.5 h-3.5 text-[#C9A961]" />
-            <span>Campus Ouagadougou & Certifications</span>
+            <span>Bobo-Dioulasso & Attestation de Réussite</span>
           </div>
         </div>
 
@@ -189,7 +189,7 @@ export default function FormationsPage({ onNavigate }: FormationsPageProps) {
           </h3>
           <p className="text-sm text-[#A8A29E] leading-relaxed">
             {activeTab === 'distanciel'
-              ? 'Nos parcours e-learning certifiants sont actuellement en phase de finalisation pédagogique. Écrivez-nous sur WhatsApp pour être prévenu en avant-première dès l’ouverture des inscriptions.'
+              ? 'Nos parcours e-learning sont actuellement en phase de finalisation pédagogique. Écrivez-nous sur WhatsApp pour être prévenu en avant-première dès l’ouverture des inscriptions.'
               : 'Essayez d’élargir vos termes de recherche ou sélectionnez une autre catégorie.'}
           </p>
           <div className="pt-2">

@@ -103,7 +103,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Espace Conférence FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-02',
@@ -156,7 +156,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Campus FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-03',
@@ -219,7 +219,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Lab Numérique FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-04',
@@ -272,7 +272,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Amphithéâtre FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-05',
@@ -334,7 +334,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Campus FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-06',
@@ -387,7 +387,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Campus FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-07',
@@ -440,7 +440,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Campus FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-08',
@@ -493,7 +493,7 @@ export const FORMATIONS: Formation[] = [
         ]
       }
     ],
-    location: 'Ouagadougou, Burkina Faso - Lab Numérique FOLO Academy'
+    location: 'Bobo-Dioulasso, Burkina Faso'
   },
   {
     id: 'folo-09',

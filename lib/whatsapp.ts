@@ -16,6 +16,14 @@ export function createWhatsAppLink(title: string, format?: string): string {
 }
 
 /**
+ * Builds an inquiry & availability WhatsApp link for on-demand sessions
+ */
+export function createAvailabilityWhatsAppLink(title: string): string {
+  const message = `Bonjour Fabrice, je souhaite me renseigner et exprimer mes disponibilités pour la formation "${title}".`;
+  return `https://wa.me/${WHATSAPP_PHONE_RAW}?text=${encodeURIComponent(message)}`;
+}
+
+/**
  * Builds an enrollment WhatsApp link for a specific course
  */
 export function createEnrollmentWhatsAppLink(title: string): string {
@@ -38,6 +46,15 @@ export function createGeneralWhatsAppLink(customMessage?: string): string {
   const message =
     customMessage ||
     `Bonjour Fabrice, je souhaite avoir des informations sur les formations de FOLO Academy.`;
+  return `https://wa.me/${WHATSAPP_PHONE_RAW}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Builds a diagnostic result WhatsApp link
+ * Format: "Bonjour FOLO Academy, je viens de faire le diagnostic. La formation recommandée est : [formation]. Je souhaite en savoir plus."
+ */
+export function createDiagnosticWhatsAppLink(formationTitle: string): string {
+  const message = `Bonjour FOLO Academy, je viens de faire le diagnostic. La formation recommandée est : ${formationTitle}. Je souhaite en savoir plus.`;
   return `https://wa.me/${WHATSAPP_PHONE_RAW}?text=${encodeURIComponent(message)}`;
 }
 

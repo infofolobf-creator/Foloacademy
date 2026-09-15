@@ -19,8 +19,10 @@ import {
 import { getFormationBySlug, Formation } from '../../../data/formations';
 import Badge from '../../../components/Badge';
 import Button from '../../../components/Button';
+import OrientationQuiz from '../../../components/OrientationQuiz';
 import {
   createWhatsAppLink,
+  createAvailabilityWhatsAppLink,
   createWaitlistWhatsAppLink,
   WHATSAPP_PHONE_DISPLAY,
 } from '../../../lib/whatsapp';
@@ -100,7 +102,7 @@ export default function FormationDetailPage({
   // Primary action WhatsApp URL
   const primaryWhatsAppUrl = isDistancielNonDisponible
     ? createWaitlistWhatsAppLink(formation.title)
-    : createWhatsAppLink(formation.title);
+    : createAvailabilityWhatsAppLink(formation.title);
 
   return (
     <div className="pb-20">
@@ -145,11 +147,11 @@ export default function FormationDetailPage({
           <div className="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[#F5F1E8]/80 pt-2 border-t border-white/5">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#C9A961]" />
-              {formation.location || (isDistancielNonDisponible ? 'Plateforme en ligne' : 'Ouagadougou, Burkina Faso')}
+              {formation.location || (isDistancielNonDisponible ? 'Plateforme en ligne' : 'Bobo-Dioulasso, Burkina Faso')}
             </span>
             <span className="flex items-center gap-1.5">
               <Award className="w-4 h-4 text-[#C9A961]" />
-              Attestation Officielle FOLO Academy
+              Attestation de Réussite FOLO Academy
             </span>
             <span className="flex items-center gap-1.5">
               <Users className="w-4 h-4 text-[#C9A961]" />
@@ -294,6 +296,14 @@ export default function FormationDetailPage({
                 </ul>
               </div>
             </div>
+
+            {/* 6. Diagnostic d'Orientation & Validation du besoin */}
+            <div className="pt-6">
+              <OrientationQuiz
+                onNavigate={onNavigate}
+                currentFormation={{ slug: formation.slug, title: formation.title }}
+              />
+            </div>
           </div>
 
           {/* RIGHT COL: Sticky Enrollment & Conversion Card */}
@@ -302,7 +312,7 @@ export default function FormationDetailPage({
               {/* Pricing Header */}
               <div className="border-b border-white/10 pb-5">
                 <span className="text-xs uppercase font-semibold text-[#A8A29E] tracking-wider block mb-1">
-                  {isDistancielNonDisponible ? 'Tarif indicatif prévu au lancement' : 'Frais d’inscription certifiée'}
+                  {isDistancielNonDisponible ? 'Tarif indicatif prévu au lancement' : 'Frais de formation'}
                 </span>
                 <div className="font-heading text-3xl sm:text-4xl font-bold text-[#F5F1E8] tracking-tight">
                   {formation.priceFormatted}
@@ -327,22 +337,29 @@ export default function FormationDetailPage({
                 <div className="flex items-center justify-between py-1.5 border-b border-white/5">
                   <span className="text-[#A8A29E]">Lieu</span>
                   <span className="font-medium text-right">
-                    {isDistancielNonDisponible ? '100% En Ligne' : 'Ouagadougou, BF'}
+                    {isDistancielNonDisponible ? '100% En Ligne' : 'Bobo-Dioulasso, BF'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between py-1.5">
-                  <span className="text-[#A8A29E]">Disponibilité</span>
-                  {isDistancielNonDisponible ? (
-                    <span className="text-[#38BDF8] font-medium flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
-                      En préparation (Non disponible)
-                    </span>
-                  ) : (
-                    <span className="text-[#25D366] font-medium flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-                      Prochaine session ouverte
-                    </span>
-                  )}
+                <div className="py-2.5 border-b border-white/5 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#A8A29E]">Disponibilité</span>
+                    {isDistancielNonDisponible ? (
+                      <span className="text-[#38BDF8] font-medium flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
+                        En préparation (Non disponible)
+                      </span>
+                    ) : (
+                      <span className="text-[#C9A961] font-medium flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-[#C9A961]" />
+                        Sur demande
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[#F5F1E8]/80 leading-relaxed">
+                    {isDistancielNonDisponible
+                      ? 'Parcours e-learning en cours de conception pédagogique. Liste d’attente active.'
+                      : 'Sessions proposées sur demande — généralement la 2e semaine de chaque mois, en présentiel ou distanciel selon les disponibilités.'}
+                  </p>
                 </div>
               </div>
 
@@ -370,14 +387,14 @@ export default function FormationDetailPage({
                     iconLeft={<MessageCircle className="w-5 h-5" />}
                     className="text-center font-bold text-sm sm:text-base py-4"
                   >
-                    S'inscrire via WhatsApp
+                    Exprimer ma disponibilité via WhatsApp
                   </Button>
                 )}
 
                 <p className="text-center text-[11px] text-[#A8A29E] leading-normal">
                   {isDistancielNonDisponible
                     ? `Contact direct avec Fabrice (${WHATSAPP_PHONE_DISPLAY}) pour être alerté en avant-première.`
-                    : `Redirection immédiate vers Fabrice (${WHATSAPP_PHONE_DISPLAY}) pour confirmation.`}
+                    : `Contact direct avec Fabrice (${WHATSAPP_PHONE_DISPLAY}) pour convenir des dates et disponibilités.`}
                 </p>
               </div>
 
@@ -385,11 +402,11 @@ export default function FormationDetailPage({
               <div className="pt-4 border-t border-white/10 space-y-2.5 text-xs text-[#A8A29E]">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#C9A961] shrink-0" />
-                  <span>Facturation & convention d'entreprise disponibles</span>
+                  <span>Questionnaire préalable de validation du besoin</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#C9A961] shrink-0" />
-                  <span>Attestation officielle délivrée en fin de parcours</span>
+                  <span>Attestation de réussite délivrée par FOLO Academy</span>
                 </div>
               </div>
             </div>
@@ -409,6 +426,22 @@ export default function FormationDetailPage({
                 className="inline-block text-xs text-[#C9A961] hover:underline font-medium pt-1"
               >
                 Échanger avec Fabrice sur WhatsApp →
+              </a>
+            </div>
+
+            {/* Diagnostic Orientation Callout */}
+            <div className="bg-[#050B1F] border border-[#C9A961]/25 rounded-xl p-5 text-center space-y-2">
+              <span className="text-xs font-semibold text-[#C9A961] uppercase tracking-wider block">
+                Diagnostic d’Orientation
+              </span>
+              <p className="text-xs text-[#A8A29E]">
+                Vérifiez en 3 questions si ce programme est le plus pertinent par rapport à vos objectifs actuels.
+              </p>
+              <a
+                href="#diagnostic-orientation"
+                className="inline-block text-xs font-medium text-[#F5F1E8] hover:text-[#C9A961] underline pt-1"
+              >
+                Valider l’adéquation de ce programme ↓
               </a>
             </div>
           </div>

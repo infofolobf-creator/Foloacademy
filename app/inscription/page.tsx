@@ -36,7 +36,7 @@ export default function InscriptionPage({ onNavigate }: InscriptionPageProps) {
     updatePageSEO({
       title: "Modalités d'Inscription & Processus d'Admission | FOLO Academy",
       description:
-        "Guide pas à pas pour s'inscrire aux formations certifiantes de FOLO Academy. Validation rapide, convention d'entreprise et contact direct avec Fabrice (+226 04 58 11 98).",
+        "Guide pas à pas pour s'inscrire aux formations avec attestation de réussite de FOLO Academy. Validation rapide, convention d'entreprise et contact direct avec Fabrice (+226 04 58 11 98).",
       canonicalPath: '/inscription',
     });
   }, []);
@@ -69,13 +69,13 @@ export default function InscriptionPage({ onNavigate }: InscriptionPageProps) {
       step: '02',
       title: 'Cadrage & Validation du Dossier',
       icon: FileCheck2,
-      desc: 'Nous validons vos prérequis opérationnels et vous faisons parvenir la fiche descriptive complète, le calendrier des sessions ainsi que la facture proforma ou convention d’entreprise.'
+      desc: 'Nous validons vos prérequis opérationnels avec un questionnaire préalable de validation du besoin, et vous transmettons la facture proforma ou convention d’entreprise.'
     },
     {
       step: '03',
       title: 'Confirmation & Accueil en Session',
       icon: CalendarCheck,
-      desc: 'Règlement de votre acompte d’inscription (Mobile Money, Virement bancaire ou chèque). Vous recevez votre convocation officielle et intégrez la cohorte au campus de Ouagadougou.'
+      desc: 'Règlement de votre acompte d’inscription (Mobile Money, Virement bancaire ou chèque). Vous recevez votre convocation officielle et intégrez la cohorte à Bobo-Dioulasso.'
     }
   ];
 
@@ -101,7 +101,7 @@ export default function InscriptionPage({ onNavigate }: InscriptionPageProps) {
     },
     {
       q: "Où se déroulent les formations présentielles ?",
-      a: "Les sessions ont lieu au sein de nos salles exécutives équipées et climatisées à Ouagadougou, avec pauses-café et déjeuners de réseautage compris."
+      a: "Les sessions ont lieu au sein de nos salles exécutives équipées et climatisées à Bobo-Dioulasso, avec pauses-café et déjeuners de réseautage compris."
     }
   ];
 
@@ -262,7 +262,7 @@ export default function InscriptionPage({ onNavigate }: InscriptionPageProps) {
             </li>
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C9A961] mt-1.5 shrink-0" />
-              <span>Possibilité de délocalisation dans vos locaux à Ouagadougou, Bobo-Dioulasso ou dans la sous-région.</span>
+              <span>Possibilité de délocalisation dans vos locaux à Ouagadougou ou dans la sous-région.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C9A961] mt-1.5 shrink-0" />
