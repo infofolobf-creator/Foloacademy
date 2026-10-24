@@ -1,0 +1,201 @@
+/* FOLO Coaching – feuille de style unique (mobile d'abord) */
+:root{color-scheme:dark;
+  --bg:#0F1A30; --surface:#15223F; --card:#1A2A4A; --line:#2C3B5C;
+  --gold:#CDB57A; --gold-soft:#E6D5A8;
+  --text:#EEF0F5; --text-2:#D3D9E6; --text-3:#A3AEC6;
+  --wa:#25D366; --on-wa:#0F1A30;
+  --radius:10px; --maxw:960px; --gutter:20px;
+  --font-title:'Bebas Neue','Oswald',Impact,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.65;padding-bottom:76px}
+img{max-width:100%;height:auto}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.section{padding:48px 0;border-top:1px solid var(--line)}
+.section--alt{background:var(--surface)}
+.section--first{border-top:0;padding-top:56px}
+
+/* Titres */
+h1,h2{font-family:var(--font-title);font-weight:400;text-transform:uppercase;letter-spacing:.6px;margin:0 0 16px}
+h1{font-size:clamp(42px,10vw,70px);line-height:1.02}
+h2{font-size:clamp(30px,7vw,42px);line-height:1.08}
+h3{font-size:18px;margin:0 0 8px}
+.eyebrow{margin:0 0 16px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.lead{font-size:19px;color:var(--text-2);max-width:700px;margin:0 0 28px}
+.muted{color:var(--text-3)}
+.gold{color:var(--gold)}
+p{margin:0 0 14px;max-width:720px;color:var(--text-2)}
+strong{color:var(--text)}
+
+/* En-tête */
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.logo{display:block;padding:6px 0}
+.logo img{display:block;height:46px;width:auto}
+.nav-desktop{display:none;gap:0 22px;font-size:15px}
+.nav-desktop a{color:var(--text);text-decoration:none;padding:13px 0;border-bottom:2px solid transparent}
+.nav-desktop a:hover,.nav-desktop a[aria-current="page"]{border-bottom-color:var(--gold)}
+.nav-mobile{position:relative}
+.nav-mobile summary{list-style:none;cursor:pointer;width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;opacity:.75}
+.nav-mobile summary::-webkit-details-marker{display:none}
+.nav-mobile summary span{display:block;width:20px;height:1.5px;background:var(--text-2)}
+.nav-mobile[open] summary{opacity:1}
+.nav-mobile .panel{position:absolute;right:0;top:46px;min-width:240px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 0;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.nav-mobile .panel a{display:block;padding:14px 20px;color:var(--text);text-decoration:none}
+.nav-mobile .panel a[aria-current="page"]{color:var(--gold);font-weight:600}
+
+/* Boutons : un seul appel à l'action, vert WhatsApp Business */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--wa);color:var(--on-wa);font-weight:700;font-size:17px;border-radius:6px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn--sm{min-height:48px;padding:0 22px;font-size:16px}
+.cta-note{margin:16px 0 0;font-size:15px;color:var(--text-3)}
+.desk{display:none}
+
+/* Cartes et grilles */
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card p{margin:0;font-size:16px}
+.card .quote{font-weight:600;font-size:18px;color:var(--text);margin-bottom:12px}
+.card .label{font-weight:700;color:var(--gold);margin-bottom:8px}
+.card--stack{display:flex;flex-direction:column;gap:12px;padding:26px}
+.card--stack h2{font-size:clamp(26px,6vw,32px);margin:0}
+.card--stack .btn{align-self:flex-start;margin-top:6px}
+
+/* Étapes */
+.steps{display:flex;flex-direction:column;gap:22px;max-width:720px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:16px;align-items:flex-start}
+.steps .n{flex:none;width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700}
+.steps h3,.steps h2{margin:0 0 6px}
+.steps h3{font-size:20px}
+.steps p{margin:0 0 8px}
+ul.plain{margin:0 0 16px;padding-left:22px;max-width:720px;color:var(--text-2)}
+ul.plain li{margin-bottom:6px}
+
+/* Bandeau or */
+.band{background:var(--gold);color:var(--bg)}
+.band .wrap{padding-top:36px;padding-bottom:36px}
+.band p{color:var(--bg);margin:6px 0 0;font-size:15px;max-width:none}
+.band .band-title{font-family:var(--font-title);font-size:clamp(34px,8vw,52px);line-height:1.02;letter-spacing:.6px;margin:0;text-transform:uppercase}
+.band .band-sub{font-weight:600;margin-top:10px}
+
+/* FAQ */
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+details.faq summary{cursor:pointer;font-weight:600}
+details.faq p{margin:12px 0 0}
+.faq-list{display:grid;gap:10px;max-width:720px}
+
+/* Appel final centré */
+.final{text-align:center}
+.final p{margin-left:auto;margin-right:auto;max-width:560px;margin-bottom:28px}
+
+/* Pied de page et barre fixe */
+.site-footer{border-top:1px solid var(--line);font-size:14px;color:var(--text-3)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:28px}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:10px var(--gutter)}
+.sticky-cta .btn{display:flex;width:100%;max-width:420px;margin:0 auto}
+
+@media (min-width:721px){
+  .nav-desktop{display:flex}
+  .nav-mobile{display:none}
+  .grid--2{grid-template-columns:repeat(2,1fr)}
+  .grid--3{grid-template-columns:repeat(3,1fr)}
+  .desk{display:inline}
+  body{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- Mise en page inspirée de Stitch (v2) ---- */
+.pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:15px;color:var(--text-2);max-width:520px}
+.status span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--wa)}
+.panel-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px;overflow:hidden}
+.panel-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.quote-bar{position:relative;margin:24px 0 0;padding:18px 20px 18px 24px;background:var(--surface);border-radius:8px}
+.quote-bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold);border-radius:8px 0 0 8px}
+.quote-bar p{margin:0;font-size:20px;font-weight:600;color:var(--gold-soft);max-width:none}
+.steps{position:relative;gap:16px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.steps li>p,.steps li>div{flex:1}
+.step-tag{display:block;margin:0 0 4px;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.infos{display:grid;gap:10px;max-width:520px;margin:0 auto 28px;text-align:left}
+.infos div{padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);font-size:15px;color:var(--text-2)}
+.infos strong{display:block;font-size:16px}
+
+details.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;list-style:none;min-height:28px;font-size:17px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";flex:none;color:var(--gold);font-size:24px;line-height:1}
+details.faq[open] summary::after{content:"−"}
+details.faq[open]{border-color:var(--gold)}
+.sticky-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+
+.steps--fold{gap:10px}
+.steps--fold li{display:block;background:none;border:0;padding:0}
+.steps--fold details.faq summary{justify-content:flex-start;gap:14px;padding:2px 0}
+.steps--fold details.faq summary::after{margin-left:auto}
+.steps--fold details.faq summary>span:nth-child(2),.steps--fold details.faq summary>div{flex:1;min-width:0}
+.steps--fold .step-tag{margin:0}
+.steps--fold summary strong,.steps--fold summary h2{display:block;margin:0;font-size:18px;line-height:1.3;text-transform:none;font-family:var(--font-body);font-weight:700;letter-spacing:0}
+.steps--fold details.faq>*:not(summary){margin-top:14px}
+
+.sticky-cta .btn{flex-direction:column;gap:2px;min-height:60px;padding:8px 20px;text-align:center;line-height:1.25}
+.sticky-cta .btn small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.sticky-cta .btn span{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:700}
+.sticky-cta svg{width:20px;height:20px;flex:none}
+.cta-text{margin:24px 0 0;padding:14px 16px;border-left:3px solid var(--gold);background:var(--card);border-radius:0 8px 8px 0;font-weight:600;color:var(--text);max-width:520px}
+.cta-text.center{margin-left:auto;margin-right:auto;text-align:left}
+.link-cta{display:inline-block;margin-top:4px;padding:10px 0;color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold)}
+body{padding-bottom:96px}
+
+/* ---- FOLO Academy : compléments à la charte Coaching ---- */
+.wordmark{font-family:var(--font-title);font-size:30px;letter-spacing:1.5px;line-height:1;text-decoration:none;color:var(--text);padding:12px 0}
+.wordmark em{font-style:normal;color:var(--gold)}
+.fgrid{display:grid;gap:16px}
+.fcard{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;color:var(--text);text-decoration:none}
+.fcard:hover{border-color:var(--gold)}
+.fcard h3{font-size:20px;line-height:1.3;margin:0;color:var(--text)}
+.fcard p{margin:0;font-size:16px}
+.fcard .more{margin-top:auto;padding-top:6px;color:var(--gold);font-weight:700}
+.tag{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 0;max-width:720px}
+.facts div{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.facts dt{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--text-3);margin:0 0 2px}
+.facts dd{margin:0;font-weight:700;color:var(--text)}
+.formats{display:grid;gap:10px;max-width:720px}
+.crumb{margin:0 0 16px;font-size:15px}
+.crumb a{color:var(--gold)}
+.note{font-size:15px;color:var(--text-3);max-width:720px}
+.quiz{max-width:720px}
+.quiz .q{font-family:var(--font-title);font-size:clamp(26px,6vw,34px);line-height:1.1;text-transform:uppercase;letter-spacing:.6px;margin:0 0 16px}
+.quiz .step{margin:0 0 12px;font-size:14px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--gold)}
+.opt strong{display:block}
+.opt span{display:block;margin-top:2px;font-size:15px;color:var(--text-3)}
+.quiz .ghost{background:none;border:0;color:var(--gold);font:inherit;font-weight:700;padding:12px 0;cursor:pointer;text-decoration:underline}
+.result{background:var(--card);border:1px solid var(--gold);border-radius:var(--radius);padding:22px}
+.result h2{margin:0 0 8px}
+.result .btn{margin-top:8px}
+@media (min-width:721px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Programme déroulant par formation (7 pages) */
+.fgrid.fgrid--one{grid-template-columns:1fr}
+.fdet{padding:0}
+.fdet>summary{padding:20px 22px;align-items:flex-start}
+.fdet .fsum{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.fdet h3{font-size:20px;line-height:1.3;margin:0;color:var(--text)}
+.fdet .fdesc{display:block;font-weight:400;font-size:16px;color:var(--text-2)}
+.fdet .fmore{color:var(--gold);font-weight:700;font-size:15px}
+.fdet[open] .fmore{display:none}
+.fdet .fbody{padding:0 22px 22px;border-top:1px solid var(--line)}
+.fdet .fbody>.facts{margin-top:18px}
+.fdet .fh{font-family:var(--font-title);font-weight:400;text-transform:uppercase;letter-spacing:.6px;font-size:26px;line-height:1.1;margin:26px 0 10px;color:var(--text)}
+.fdet .fbody p{margin:0 0 12px}
+.fdet .fbody .steps--fold{margin:0}
+.fdet .fbody details.faq{background:var(--surface)}
+.fdet .fbody .link-cta{margin-top:8px}
